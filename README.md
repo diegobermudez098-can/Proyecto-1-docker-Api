@@ -1,27 +1,28 @@
-# 🚀 Proyecto 1: API REST de Productos con Docker y Node.js
+# API REST de productos con Node.js y Docker
 
-Aplicación desarrollada para el programa de formación **Análisis y Desarrollo de Software (ADSO)**, consistente en una API REST de productos empaquetada y ejecutada mediante contenedores Docker.
+API de práctica con Express. Permite crear, consultar, actualizar y eliminar productos. Los datos se mantienen en memoria mientras el servicio está en ejecución.
 
----
+## Ejecutar con Docker
 
-## 📋 Descripción del Proyecto
-Este proyecto implementa los conceptos fundamentales de imágenes frente a contenedores Docker, gestión del ciclo de vida y aislamiento de servicios. La API está desarrollada en **Node.js** y **Express** con datos en memoria, exponiendo cinco endpoints completos para realizar operaciones CRUD (Crear, Leer todos, Leer por ID, Actualizar y Eliminar).
+```bash
+docker build -t api-productos .
+docker run --rm -p 3000:3000 api-productos
+```
 
----
+También puedes ejecutar `npm ci` y luego `node server.js`.
 
-## 🛠️ Tecnologías y Herramientas Utilizadas
-* **Node.js** (Entorno de ejecución)
-* **Express.js** (Framework web)
-* **Docker** (Contenedorización con imagen base `node:18-alpine`)
-* **Git & GitHub** (Control de versiones)
+## Endpoints
 
----
+| Método | Ruta | Acción |
+| --- | --- | --- |
+| GET | `/productos` | Listar productos |
+| GET | `/productos/:id` | Consultar un producto |
+| POST | `/productos` | Crear un producto con `nombre` y `precio` |
+| PUT | `/productos/:id` | Actualizar un producto |
+| DELETE | `/productos/:id` | Eliminar un producto |
 
-## 📂 Estructura del Repositorio
-```text
-.
-├── .dockerignore
-├── Dockerfile
-├── package.json
-├── server.js
-└── README.md
+## Estructura
+
+- [server.js](server.js) contiene la aplicación y sus rutas.
+- [package-lock.json](package-lock.json) fija las versiones instaladas por npm.
+- [Dockerfile](Dockerfile) define cómo instalar y ejecutar la API en el contenedor.
